@@ -135,100 +135,47 @@ nav a.sale{color:var(--red);font-weight:600}
 .cat:hover .ring{transform:translateY(-6px) scale(1.07) rotate(12deg);box-shadow:0 14px 24px rgba(110,12,16,.2)}
 .cat b{font-weight:400;display:block}
 
-/* Quiet-Luxury Royal Shaadi Hero */
+/* Crystal-Clear Royal Shaadi Hero Banner */
 .hero{
-  position:relative;min-height:84vh;
-  background:radial-gradient(ellipse at 65% 42%,#e84a3c 0%,#a8181b 45%,#6e0c10 100%);
-  color:#fff8ee;overflow:hidden;
-  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;
-  padding:40px 6vw;isolation:isolate;
+  position:relative;width:100%;overflow:hidden;background:#b91c1c;isolation:isolate;
 }
+.hero-banner-link{display:block;position:relative;width:100%;cursor:pointer}
 .hero-bg-img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
-  opacity:1;z-index:-3;
-  animation:slowZoom 26s ease-in-out infinite alternate;
+  display:block;width:100%;height:auto;max-height:78vh;object-fit:cover;object-position:center 18%;
 }
-.hero::before{
-  content:"";position:absolute;inset:0;z-index:-2;
-  background:linear-gradient(95deg,rgba(104,8,12,.76) 0%,rgba(154,18,22,.44) 52%,rgba(104,8,12,.45) 100%);
-}
-@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
 #gl{
-  position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.65;
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.42;
 }
-.hero-copy{position:relative;z-index:2;max-width:520px}
-.hero-kicker{
-  font-size:11px;letter-spacing:.32em;text-transform:uppercase;
-  color:rgba(255,238,200,.88);margin-bottom:16px;font-weight:400;
+.hero-spot{
+  position:absolute;right:28px;bottom:24px;z-index:3;width:255px;
+  perspective:900px;
 }
-.hero h1{
-  font-family:'Cormorant Garamond',serif;font-weight:400;
-  font-size:clamp(46px,6.2vw,92px);line-height:.98;letter-spacing:-.01em;
-  text-shadow:0 4px 24px rgba(72,4,8,.32);
+.hero-spot-card{
+  display:flex;align-items:center;gap:12px;width:100%;padding:10px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+  border:1px solid rgba(201,160,90,.65);
+  box-shadow:0 20px 44px rgba(55,4,8,.34);
+  cursor:pointer;text-align:left;color:var(--ink);
+  transition:transform .2s ease-out;will-change:transform;
 }
-.hero h1 em{display:block;font-weight:600;color:#ffe6af;font-size:1.1em;font-style:italic}
-.w{display:inline-block;overflow:hidden;vertical-align:bottom}
-.w>span{display:inline-block;transform:translateY(115%);animation:up .85s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes up{to{transform:none}}
-.hero-sub{
-  margin-top:18px;font-size:15.5px;line-height:1.65;color:rgba(255,244,226,.9);
-  max-width:420px;opacity:0;animation:fd .7s .45s forwards;font-weight:300;
+.hero-spot-card img{
+  width:64px;height:78px;object-fit:cover;flex-shrink:0;border:1px solid var(--line);
+  transition:opacity .25s;
 }
-@keyframes fd{to{opacity:1}}
-.hero-ctas{
-  display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;
-  opacity:0;animation:fd .7s .6s forwards;
+.hero-spot-meta{flex:1;min-width:0}
+.hero-spot-tag{
+  font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--cr);font-weight:600;display:block;margin-bottom:2px;
 }
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:14px 36px;border:1px solid rgba(255,244,226,.82);
-  color:#fff8ee;text-decoration:none;letter-spacing:.22em;font-size:11.5px;font-weight:500;
-  transition:.35s;cursor:pointer;background:transparent;
+.hero-spot-meta b{
+  display:block;font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;
+  line-height:1.15;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.btn.primary{background:#fff8ee;color:#6e0c10;border-color:#fff8ee;font-weight:500}
-.btn.primary:hover{background:#ffe6af;border-color:#ffe6af;transform:translateY(-2px);box-shadow:0 16px 32px rgba(42,4,8,.28)}
-.btn:hover{background:#fff8ee;color:#6e0c10}
-
-/* Right Hero Simple 3D Floating Frame */
-.hero-stage{
-  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  perspective:1400px;z-index:2;
-}
-.atelier-3d{
-  position:relative;width:min(360px,80vw);aspect-ratio:4/5;
-  transform-style:preserve-3d;transition:transform .2s ease-out;
-  will-change:transform;
-}
-.couture-frame{
-  position:relative;width:100%;height:100%;
-  border:1px solid rgba(255,230,175,.55);padding:8px;
-  background:rgba(255,255,255,.08);backdrop-filter:blur(6px);
-  box-shadow:0 32px 70px rgba(48,4,8,.45);
-  overflow:hidden;cursor:pointer;
-}
-.couture-frame img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .35s;
-}
-.couture-frame:hover img{transform:scale(1.03)}
-.couture-sheen{
-  position:absolute;inset:0;pointer-events:none;z-index:3;
-  background:radial-gradient(circle at var(--hx,50%) var(--hy,35%),rgba(255,246,220,.2),transparent 58%);
-}
-.hero-caption{
-  margin-top:16px;text-align:center;cursor:pointer;color:#fff8ee;
-  background:none;border:0;padding:4px 8px;
-}
-.hero-caption b{
-  display:block;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:500;
-  letter-spacing:.03em;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.hero-caption span{font-size:13px;letter-spacing:.14em;color:#ffe6af}
-.hero-dots{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.hero-spot-meta span.hp{font-size:12.5px;color:var(--red);font-weight:500;display:block;margin-top:3px}
+.hero-dots{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
 .hero-dots button{
-  width:28px;height:3px;border:0;background:rgba(255,248,238,.32);cursor:pointer;transition:.3s;padding:0;
+  width:20px;height:3px;border:0;background:rgba(255,255,255,.55);cursor:pointer;transition:.3s;padding:0;
 }
-.hero-dots button.on{width:44px;background:#ffe6af}
+.hero-dots button.on{width:34px;background:#fff}
 
 /* Marquee */
 .mq{overflow:hidden;white-space:nowrap;padding:24px 0;border-bottom:1px solid var(--line);background:#fff}
@@ -655,14 +602,9 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
   .brand-word{font-size:14px;letter-spacing:.16em;padding:5px 9px}
   .hdr-actions{gap:6px}
   .icon-btn{height:34px;padding:0 10px;font-size:10.5px;letter-spacing:.1em}
-  .hero{grid-template-columns:1fr;text-align:center;padding:28px 5vw 36px;min-height:auto;gap:24px}
-  .hero-copy{margin:auto}
-  .hero h1{font-size:clamp(40px,11vw,58px)}
-  .hero-sub{font-size:14px;margin:14px auto 0}
-  .hero-ctas{justify-content:center;margin-top:20px}
-  .hero-stage{padding:4px 0}
-  .atelier-3d{width:min(300px,78vw)}
-  .hero-caption b{font-size:18px;max-width:280px}
+  .hero-bg-img{max-height:none;object-position:center}
+  .hero-spot{position:static;width:100%;padding:12px 4vw 16px;background:linear-gradient(to bottom,#a8181b,#7a0f12)}
+  .hero-dots{justify-content:center}
   section{padding:52px 3.5vw}
   .sec-head{margin-bottom:26px}
   .style-grid{grid-template-columns:repeat(2,1fr);gap:12px}
@@ -752,36 +694,25 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
   </div>
 </header>
 
-<!-- Quiet-Luxury Royal Shaadi Hero -->
-<section class="hero" id="heroSec">
-  <picture>
-    <source media="(max-width:768px)" srcset="https://www.thetanclan.in/cdn/shop/files/mob_bannerrr.jpg?width=1000">
-    <img class="hero-bg-img" src="https://www.thetanclan.in/cdn/shop/files/web_banner.jpg?width=1600" alt="The Shaadi Edit">
-  </picture>
-  <canvas id="gl"></canvas>
-  <div class="hero-copy">
-    <div class="hero-kicker">The Tan Clan · Handcrafted in India</div>
-    <h1>
-      <span class="w"><span style="animation-delay:.08s">The</span></span>
-      <em class="w"><span style="animation-delay:.2s">Shaadi Edit</span></em>
-      <span class="w"><span style="animation-delay:.32s">Sale is Live</span></span>
-    </h1>
-    <p class="hero-sub">Lowest prices of the year on handcrafted clutches &amp; zardozi potlis.</p>
-    <div class="hero-ctas">
-      <a class="btn primary" href="#shop" data-go="b">SHOP BESTSELLERS</a>
-    </div>
-  </div>
+<div class="cats" id="cats"></div>
 
-  <div class="hero-stage" id="heroStage">
-    <div class="atelier-3d" id="atelier3d">
-      <div class="couture-frame" id="coutureFrame">
-        <img id="heroMainImg" referrerpolicy="no-referrer" alt="Featured Luxury Handbag">
-        <div class="couture-sheen"></div>
-      </div>
-    </div>
-    <button class="hero-caption" id="heroCaption">
-      <b id="scTitle"></b>
-      <span id="scPrice"></span>
+<!-- Crystal-Clear Royal Shaadi Hero Banner -->
+<section class="hero" id="heroSec">
+  <a class="hero-banner-link" href="#shop" data-go="b" aria-label="Shop The Shaadi Edit Bestsellers">
+    <picture>
+      <source media="(max-width:768px)" srcset="https://www.thetanclan.in/cdn/shop/files/mob_bannerrr.jpg?width=1000">
+      <img class="hero-bg-img" src="https://www.thetanclan.in/cdn/shop/files/web_banner.jpg?v=1794653230&width=1920" width="1920" height="800" fetchpriority="high" alt="The Shaadi Edit Sale is Live">
+    </picture>
+  </a>
+  <canvas id="gl"></canvas>
+  <div class="hero-spot" id="heroStage">
+    <button class="hero-spot-card" id="atelier3d">
+      <img id="heroMainImg" referrerpolicy="no-referrer" alt="Featured Bag">
+      <span class="hero-spot-meta">
+        <span class="hero-spot-tag">FEATURED PIECE</span>
+        <b id="scTitle"></b>
+        <span class="hp" id="scPrice"></span>
+      </span>
     </button>
     <div class="hero-dots" id="modelPills">
       <button class="on" data-m="0" aria-label="Show Bag 1"></button>
@@ -791,8 +722,6 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
     </div>
   </div>
 </section>
-
-<div class="cats" id="cats"></div>
 
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
@@ -1547,8 +1476,7 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
       }, 120);
       $('#scTitle').textContent = p.t;
       $('#scPrice').textContent = money(p.p);
-      $('#coutureFrame').onclick = function(){ openQV(p.h); };
-      $('#heroCaption').onclick = function(){ openQV(p.h); };
+      $('#atelier3d').onclick = function(){ openQV(p.h); };
       $$('#modelPills button').forEach(function(b){ b.classList.toggle('on', Number(b.dataset.m) === aIdx); });
     }
     setPiece(0);
@@ -1557,26 +1485,21 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
     });
     setInterval(function(){ if(!paused) setPiece(aIdx + 1); }, 5000);
 
-    // Damped 3D spatial tilt + subtle idle levitation
+    // Subtle 3D tilt on floating corner bag card
     var stage = $('#heroStage'), card3d = $('#atelier3d');
-    var tx = 0, ty = 0, cx = 0, cy = 0, tclk = 0;
+    var tx = 0, ty = 0, cx = 0, cy = 0;
     stage.addEventListener('mouseenter', function(){ paused = true; });
     stage.addEventListener('mouseleave', function(){ paused = false; tx = 0; ty = 0; });
     stage.addEventListener('mousemove', function(e){
       var r = card3d.getBoundingClientRect();
       var nx = (e.clientX - r.left) / r.width - 0.5;
       var ny = (e.clientY - r.top) / r.height - 0.5;
-      ty = Math.max(-1, Math.min(1, nx)) * 13;
-      tx = Math.max(-1, Math.min(1, -ny)) * 11;
-      card3d.style.setProperty('--hx', ((nx + 0.5) * 100) + '%');
-      card3d.style.setProperty('--hy', ((ny + 0.5) * 100) + '%');
+      ty = Math.max(-1, Math.min(1, nx)) * 10;
+      tx = Math.max(-1, Math.min(1, -ny)) * 8;
     });
     (function animStage(){
-      tclk += 0.018;
-      var idleY = Math.sin(tclk * 0.9) * 3.2;
-      var idleX = Math.cos(tclk * 0.7) * 2.0;
-      cx += ((tx + idleX) - cx) * 0.08;
-      cy += ((ty + idleY) - cy) * 0.08;
+      cx += (tx - cx) * 0.1;
+      cy += (ty - cy) * 0.1;
       card3d.style.transform = 'rotateX(' + cx.toFixed(2) + 'deg) rotateY(' + cy.toFixed(2) + 'deg)';
       requestAnimationFrame(animStage);
     })();
