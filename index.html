@@ -679,21 +679,106 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
 }
 .toast.on{transform:translate(-50%,0)}
 
+.menu-btn{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  width:38px;height:38px;font-size:18px;place-items:center;cursor:pointer;flex-shrink:0;
+}
+.mob-drawer{
+  position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#180708;color:#fff3dc;
+  z-index:92;transform:translateX(-104%);transition:transform .36s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;border-right:1px solid var(--gold);
+  box-shadow:16px 0 48px rgba(0,0,0,.45);
+}
+.mob-drawer.on{transform:none}
+.mob-hdr{
+  padding:18px 20px;border-bottom:1px solid rgba(242,215,154,.2);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.mob-hdr span{font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.2em;color:var(--gold-hi)}
+.mob-links{flex:1;overflow-y:auto;padding:12px 20px;display:flex;flex-direction:column}
+.mob-links a{
+  padding:13px 0;border-bottom:1px solid rgba(242,215,154,.12);text-decoration:none;
+  font-size:13px;letter-spacing:.18em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;
+}
+.mob-links a.sale{color:#ff867c;font-weight:500}
 @media(max-width:900px){
   nav{display:none}
-  .hero{grid-template-columns:1fr;text-align:center;padding:30px 5vw 46px;min-height:auto}
+  .menu-btn{display:grid}
+  header{padding:9px 3.5vw;gap:10px}
+  .brand img{height:30px}
+  .brand-word{font-size:14px;letter-spacing:.16em;padding:5px 9px}
+  .hdr-actions{gap:6px}
+  .icon-btn{height:34px;padding:0 10px;font-size:10.5px;letter-spacing:.1em}
+  .hero{grid-template-columns:1fr;text-align:center;padding:24px 4vw 38px;min-height:auto;gap:22px}
   .hero-copy{margin:auto}
-  .hero-ctas,.hero-stats{justify-content:center}
-  .hero-stage{margin-top:24px}
-  .sat-angle{right:-6px;width:96px}
-  .sat-info{left:50%;transform:translateX(-50%) translateZ(90px);bottom:-20px;width:94%}
-  .hero-switcher{margin-top:42px}
-  .style-grid{grid-template-columns:repeat(2,1fr)}
-  .deal,.look-wrap,.qv-box,.faq-layout{grid-template-columns:1fr}
-  .concierge-card{position:static}
+  .eyebrow{font-size:9.5px;letter-spacing:.2em;padding:6px 12px;margin-bottom:14px}
+  .hero h1{font-size:clamp(38px,10.5vw,58px)}
+  .hero-sub{font-size:14px;margin:14px auto 0}
+  .hero-ctas{justify-content:center;margin-top:20px;gap:10px}
+  .hero-ctas .btn{flex:1 1 140px;padding:13px 16px;font-size:11px;letter-spacing:.16em}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;padding-top:16px}
+  .hero-stats div b{font-size:20px}
+  .hero-stats div span{font-size:9.5px;letter-spacing:.1em}
+  .hero-stage{margin-top:6px;padding:4px 0}
+  .atelier-3d{width:min(360px,90vw)}
+  .halo-ring{inset:-14px}
+  .sat-angle{top:10px;right:10px;width:78px;padding:3px}
+  .sat-angle span{font-size:8px;bottom:4px;left:4px;right:4px}
+  .sat-info{left:10px;right:10px;bottom:10px;width:auto;transform:translateZ(40px);padding:11px 12px}
+  .sat-info b{font-size:16px}
+  .sat-price{font-size:12.5px}
+  .hero-switcher{margin-top:18px;border-radius:14px;padding:6px;gap:6px}
+  .hero-switcher button{padding:7px 11px;font-size:10px;letter-spacing:.1em}
+  section{padding:52px 3.5vw}
+  .sec-head{margin-bottom:26px}
+  .style-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .style-card:first-child{grid-column:1/-1;aspect-ratio:16/10}
+  .style-cap h3{font-size:22px}
+  .deal,.look-wrap,.qv-box,.faq-layout{grid-template-columns:1fr;gap:24px}
+  .deal{padding:18px}
+  .concierge-card{position:static;padding:24px}
   .rev-bars{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px}
-  .qv-gal{border-right:0;border-bottom:1px solid var(--line)}
-  .cats{justify-content:flex-start}
+  .qv-gal{border-right:0;border-bottom:1px solid var(--line);padding:14px}
+  .qv-gal img.qv-main{aspect-ratio:1/1}
+  .qv-info{padding:18px}
+  .qv-info h3{font-size:26px}
+  .cats{justify-content:flex-start;gap:16px;padding:14px 4vw}
+  .cat .ring{width:68px;height:68px}
+  .cat{font-size:11.5px}
+}
+@media(max-width:600px){
+  .ann-bar{font-size:9.5px;letter-spacing:.1em;height:34px}
+  .ann-bar span{white-space:normal;line-height:1.2}
+  .brand-word{display:none}
+  .ringwrap{height:360px}
+  .stage{width:186px;height:280px;margin-top:26px}
+  .ring-nav{width:36px;height:36px;font-size:18px}
+  .ring-nav.prev{left:2px}.ring-nav.next{right:2px}
+  .celeb-card{flex:0 0 185px}
+  .celeb-name{font-size:17px}
+  .tabs{
+    flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;
+    padding-bottom:8px;margin-bottom:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;padding:8px 14px;font-size:11px}
+  .shop-tools{padding:10px 12px;gap:10px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card h3{font-size:13px;margin:9px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .price{font-size:13px}
+  .price s{display:block;margin-left:0;font-size:11.5px}
+  .drop{font-size:9px;padding:3px 6px;margin:6px 0 4px}
+  .dl{font-size:10.5px;margin-bottom:8px}
+  .add{padding:9px 6px;font-size:10.5px;letter-spacing:.12em}
+  .badge{font-size:9px;padding:4px 6px;top:6px;left:6px}
+  .wish-btn{width:28px;height:28px;font-size:13px;top:6px;right:6px}
+  .qv-pill{display:none}
+  .look-item{padding:10px;gap:12px}
+  .look-item img{width:76px;height:96px}
+  .look-item h4{font-size:18px}
+  .story{padding:64px 6vw}
+  .trust{grid-template-columns:repeat(2,1fr);gap:16px;padding:32px 4vw}
+  footer{padding:44px 5vw 24px;gap:24px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}
@@ -710,6 +795,7 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
 </div>
 
 <header id="hdr">
+  <button class="menu-btn" id="menuOpen" aria-label="Open Menu">&#9776;</button>
   <a class="brand" href="#">
     <img src="https://www.thetanclan.in/cdn/shop/files/logo-1.webp?width=240" alt="The Tan Clan Logo" onerror="this.style.display='none'">
     <span class="brand-word">THE TAN CLAN</span>
@@ -728,7 +814,7 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
   </nav>
   <div class="hdr-actions">
     <button class="icon-btn" id="searchJump" title="Search Collection">SEARCH</button>
-    <button class="icon-btn cart-btn" id="cartOpen">CART (0)</button>
+    <button class="icon-btn cart-btn" id="cartOpen">BAG (0)</button>
   </div>
 </header>
 
@@ -1029,8 +1115,29 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
   </div>
 </footer>
 
-<!-- Overlay + Cart Drawer -->
+<!-- Overlay + Mobile Nav Drawer + Cart Drawer -->
 <div class="overlay" id="overlay"></div>
+<aside class="mob-drawer" id="mobDrawer" aria-label="Mobile Navigation">
+  <div class="mob-hdr">
+    <span>THE TAN CLAN</span>
+    <button class="close-x" id="mobClose" style="color:#fedf9e">&times;</button>
+  </div>
+  <div class="mob-links">
+    <a class="sale" href="#shop" data-go="b">Black Friday Sale <span>&rsaquo;</span></a>
+    <a href="#shop" data-go="n">New Drops <span>&rsaquo;</span></a>
+    <a href="#shop" data-go="p">Potlis <span>&rsaquo;</span></a>
+    <a href="#shop" data-go="f">Flap Bags <span>&rsaquo;</span></a>
+    <a href="#shop" data-go="c">Clutches <span>&rsaquo;</span></a>
+    <a href="#shop" data-go="a">Batua Bags <span>&rsaquo;</span></a>
+    <a href="#shop" data-go="x">Box Bags <span>&rsaquo;</span></a>
+    <a href="#shop" data-go="k">Combos <span>&rsaquo;</span></a>
+    <a href="#shop" data-go="h">Gifting Hampers <span>&rsaquo;</span></a>
+    <a href="#shop" data-go="u">Under ₹999 <span>&rsaquo;</span></a>
+    <a href="#seen" id="mobSeen">Seen on Them <span>&rsaquo;</span></a>
+    <a href="#faq" id="mobFaq">FAQs <span>&rsaquo;</span></a>
+    <a href="https://wa.me/917468888807" target="_blank" rel="noopener">WhatsApp Concierge <span>&#8599;</span></a>
+  </div>
+</aside>
 <aside class="drawer" id="cartDrawer" aria-label="Shopping Cart">
   <div class="dr-hdr">
     <h3>Your Bag</h3>
@@ -1112,14 +1219,25 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
     '</div>';
   }).join('');
 
-  // 4. 3D Orbital Bestsellers Ring
+  // 4. 3D Orbital Bestsellers Ring (Responsive Radius)
   var ringItems = PRODS.filter(function(p){ return p.c.indexOf('b') > -1 && p.a; }).slice(0, 12);
   var N = ringItems.length || 1;
   var step = 360 / N;
-  var rad = Math.round(135 / Math.tan(Math.PI / N)) + 95;
+  function calcRad(){
+    var cardW = innerWidth <= 600 ? 104 : 135;
+    var pad = innerWidth <= 600 ? 55 : 95;
+    return Math.round(cardW / Math.tan(Math.PI / N)) + pad;
+  }
+  var rad = calcRad();
   $('#stage').innerHTML = ringItems.map(function(p, i){
     return '<div class="slot" style="transform:rotateY(' + (i * step) + 'deg) translateZ(' + rad + 'px)"><div class="slot-card" role="button" tabindex="0" data-qv="' + p.h + '"><img referrerpolicy="no-referrer" src="' + imgUrl(p.i[0], 500) + '" alt="' + p.t.replace(/"/g,'') + '"><div class="slot-meta"><b>' + p.t + '</b><span>' + money(p.p) + '</span><s>' + money(p.r) + '</s></div></div></div>';
   }).join('');
+  addEventListener('resize', function(){
+    rad = calcRad();
+    $$('#stage .slot').forEach(function(sl, i){
+      sl.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + rad + 'px)';
+    });
+  });
 
   var ang = 0, targetAng = null, vel = 0.2, targetVel = 0.2, drag = false, sx = 0, moved = 0;
   var st = $('#stage'), rw = $('#ringwrap');
@@ -1316,19 +1434,25 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
     renderCart();
     toast('Added "' + p.t + '" to your bag');
   }
-  function openCart(){ $('#overlay').classList.add('on'); $('#cartDrawer').classList.add('on'); }
+  function openCart(){ closeAll(); $('#overlay').classList.add('on'); $('#cartDrawer').classList.add('on'); }
+  function openMob(){ closeAll(); $('#overlay').classList.add('on'); $('#mobDrawer').classList.add('on'); }
   function closeAll(){
     $('#overlay').classList.remove('on');
     $('#cartDrawer').classList.remove('on');
+    $('#mobDrawer').classList.remove('on');
     $('#qvModal').classList.remove('on');
   }
   $('#cartOpen').onclick = openCart;
+  $('#menuOpen').onclick = openMob;
+  $('#mobClose').onclick = closeAll;
+  $('#mobSeen').onclick = closeAll;
+  $('#mobFaq').onclick = closeAll;
   $('#cartClose').onclick = closeAll;
   $('#overlay').onclick = closeAll;
 
   function renderCart(){
     var count = cart.reduce(function(s, x){ return s + x.q; }, 0);
-    $('#cartOpen').textContent = 'CART (' + count + ')';
+    $('#cartOpen').textContent = 'BAG (' + count + ')';
     var sub = cart.reduce(function(s, x){ return s + byHandle[x.h].p * x.q; }, 0);
     var disc = sub >= 6000 ? Math.round(sub * 0.10) : 0;
     var tot = sub - disc;
@@ -1408,6 +1532,7 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
     var g = e.target.closest('[data-go]');
     if(g){
       e.preventDefault();
+      closeAll();
       curTab = g.dataset.go; curQuery = ''; $('#searchInp').value = ''; showLimit = 16;
       renderGrid();
       $('#shop').scrollIntoView({behavior:'smooth'});
