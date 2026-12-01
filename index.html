@@ -21,7 +21,7 @@
   --ink:#240e0f;
   --muted:#785b58;
   --line:#e5d4c5;
-  --glass:rgba(251,245,238,.86);
+  --glass:rgba(255,255,255,.96);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -135,38 +135,42 @@ nav a.sale{color:var(--red);font-weight:600}
 .cat:hover .ring{transform:translateY(-6px) scale(1.07) rotate(12deg);box-shadow:0 14px 24px rgba(110,12,16,.2)}
 .cat b{font-weight:400;display:block}
 
-/* 3D Luxury Atelier Hero */
+/* 3D Royal Shaadi Crimson Hero */
 .hero{
   position:relative;min-height:calc(100vh - 96px);
-  background:
-    radial-gradient(circle at 72% 48%,rgba(179,32,31,.42) 0%,rgba(62,8,12,.92) 48%,#140406 100%);
-  color:#fff3dc;overflow:hidden;
+  background:radial-gradient(ellipse at 65% 42%,#e84a3c 0%,#a8181b 45%,#6e0c10 100%);
+  color:#fff8ee;overflow:hidden;
   display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:32px;
-  padding:32px 5vw 44px;isolation:isolate;
+  padding:30px 5vw 42px;isolation:isolate;
 }
 .hero-bg-img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:.14;mix-blend-mode:luminosity;filter:contrast(1.15) blur(1px);z-index:-3;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
+  opacity:1;z-index:-3;
   animation:slowZoom 26s ease-in-out infinite alternate;
 }
-@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(100deg,rgba(104,8,12,.84) 0%,rgba(164,22,25,.54) 48%,rgba(104,8,12,.32) 100%);
+}
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
 #gl{
   position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
 }
-.hero-copy{position:relative;z-index:2;max-width:580px}
+.hero-copy{position:relative;z-index:2;max-width:560px}
 .eyebrow{
   display:inline-flex;align-items:center;gap:10px;
-  font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--gold-hi);border:1px solid rgba(242,215,154,.32);
-  padding:7px 15px;margin-bottom:20px;background:rgba(18,4,6,.55);
+  font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+  color:#fff4dc;border:1px solid rgba(255,244,220,.42);
+  padding:7px 15px;margin-bottom:18px;background:rgba(110,12,16,.48);
   backdrop-filter:blur(10px);
 }
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 12px var(--gold-hi)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#ffe19c;box-shadow:0 0 12px #ffe19c}
 .hero h1{
   font-family:'Cormorant Garamond',serif;font-weight:400;
-  font-size:clamp(44px,5.8vw,88px);line-height:.96;letter-spacing:-.01em;
+  font-size:clamp(46px,6vw,90px);line-height:.96;letter-spacing:-.01em;
+  text-shadow:0 6px 28px rgba(72,4,8,.42);
 }
-.hero h1 em{display:block;font-weight:600;color:var(--gold-hi);font-size:1.08em;font-style:italic}
+.hero h1 em{display:block;font-weight:600;color:#ffe6af;font-size:1.12em;font-style:italic}
 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
 .w>span{display:inline-block;transform:translateY(115%);animation:up .85s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{transform:none}}
@@ -256,9 +260,9 @@ nav a.sale{color:var(--red);font-weight:600}
 .sat-info{
   position:absolute;bottom:18px;left:-38px;width:min(310px,84vw);
   transform:translateZ(108px);
-  background:rgba(18,4,6,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(242,215,154,.45);padding:14px 16px;
-  box-shadow:0 24px 54px rgba(0,0,0,.6);
+  background:rgba(92,9,13,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,230,175,.55);padding:14px 16px;
+  box-shadow:0 24px 54px rgba(55,4,8,.5);
   display:flex;flex-direction:column;gap:8px;
 }
 .sat-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -281,8 +285,8 @@ nav a.sale{color:var(--red);font-weight:600}
 
 .hero-switcher{
   display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:28px;
-  background:rgba(18,4,6,.68);backdrop-filter:blur(12px);
-  padding:6px;border-radius:999px;border:1px solid rgba(242,215,154,.28);
+  background:rgba(92,9,13,.72);backdrop-filter:blur(12px);
+  padding:6px;border-radius:999px;border:1px solid rgba(255,230,175,.38);
 }
 .hero-switcher button{
   border:0;background:transparent;color:rgba(255,243,220,.76);
@@ -369,9 +373,16 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(32px,4
 }
 .seen-controls button:hover{background:var(--gold-hi);color:#180708}
 .celeb-track{
-  display:flex;gap:22px;overflow-x:auto;padding:12px 4vw 28px;scroll-snap-type:x mandatory;
-  scrollbar-width:thin;scrollbar-color:var(--gold) transparent;scroll-behavior:smooth;
+  display:flex;gap:22px;overflow-x:auto;padding:12px 4vw 28px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:auto;
 }
+.celeb-track::-webkit-scrollbar{display:none}
+.wa-fab{
+  position:fixed;right:20px;bottom:20px;z-index:70;width:54px;height:54px;border-radius:50%;
+  background:#1f9d55;color:#fff;display:grid;place-items:center;text-decoration:none;
+  box-shadow:0 12px 28px rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.85);transition:transform .25s;
+}
+.wa-fab:hover{transform:scale(1.08)}
 .celeb-card{
   flex:0 0 236px;scroll-snap-align:start;position:relative;padding:6px;
   border:1px solid rgba(201,160,90,.38);background:#21090b;overflow:hidden;
@@ -818,26 +829,29 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
   </div>
 </header>
 
-<!-- Interactive 3D Couture Hero -->
+<!-- Interactive 3D Royal Shaadi Hero -->
 <section class="hero" id="heroSec">
-  <img class="hero-bg-img" src="https://www.thetanclan.in/cdn/shop/files/web_banner.jpg?width=1600" alt="">
+  <picture>
+    <source media="(max-width:768px)" srcset="https://www.thetanclan.in/cdn/shop/files/mob_bannerrr.jpg?width=1000">
+    <img class="hero-bg-img" src="https://www.thetanclan.in/cdn/shop/files/web_banner.jpg?width=1600" alt="The Shaadi Edit">
+  </picture>
   <canvas id="gl"></canvas>
   <div class="hero-copy">
     <div class="eyebrow"><i></i> HANDCRAFTED IN INDIA · 50,000+ HAPPY CUSTOMERS</div>
     <h1>
-      <span class="w"><span style="animation-delay:.12s">The</span></span>
-      <em class="w"><span style="animation-delay:.25s">Shaadi &amp; Luxe</span></em>
-      <span class="w"><span style="animation-delay:.38s">Edit</span></span>
+      <span class="w"><span style="animation-delay:.1s">The</span></span>
+      <em class="w"><span style="animation-delay:.22s">Shaadi Edit</span></em>
+      <span class="w"><span style="animation-delay:.34s">Sale is Live</span></span>
     </h1>
-    <p class="hero-sub">Statement brass minaudières, heritage zardozi potlis, and pearl-embroidered evening bags handcrafted by Indian artisans. Lowest prices of the year are live.</p>
+    <p class="hero-sub">Lowest prices of the year are live. Handcrafted zardozi potlis, brass clutches &amp; pearl evening bags delivered in 2–4 working days.</p>
     <div class="hero-ctas">
       <a class="btn primary" href="#shop" data-go="b">SHOP BESTSELLERS</a>
-      <a class="btn" href="#shop" data-go="n">EXPLORE NEW DROPS</a>
+      <a class="btn" href="#shop" data-go="n">NEW DROPS</a>
     </div>
     <div class="hero-stats">
       <div><b>668+</b><span>Artisan Designs</span></div>
-      <div><b>4.67 ★</b><span>11,254 Verified Reviews</span></div>
-      <div><b>1–4 Days</b><span>Pan-India Dispatch</span></div>
+      <div><b>4.67 ★</b><span>11,254 Reviews</span></div>
+      <div><b>Free</b><span>Prepaid Shipping</span></div>
     </div>
   </div>
 
@@ -1154,6 +1168,9 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
 </div>
 
 <div class="toast" id="toast"></div>
+<a class="wa-fab" href="https://wa.me/917468888807" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.48.7 4.9 2.02 6.98L3.4 29l6.2-1.6A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.54 18.23c-.32.9-1.85 1.72-2.55 1.82-.68.1-1.54.14-2.48-.16-.57-.18-1.3-.43-2.24-.84-3.95-1.71-6.53-5.71-6.73-5.98-.2-.27-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.79-.49 1.05-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.78 1.1 2.7 1.2 2.9.1.2.16.43.03.69-.13.27-.2.43-.39.66-.2.23-.41.52-.59.7-.2.2-.4.41-.17.8.23.39 1.02 1.68 2.19 2.72 1.5 1.34 2.77 1.76 3.16 1.95.39.2.62.17.85-.1.23-.27.98-1.15 1.24-1.54.26-.39.52-.33.88-.2.36.13 2.3 1.08 2.7 1.28.39.2.65.3.75.46.1.17.1.95-.22 1.85z"/></svg>
+</a>
 
 <script>
 (function(){
@@ -1194,13 +1211,35 @@ footer a:hover{opacity:1;color:var(--gold-hi)}
   // 2. Marquee
   $('#mq').innerHTML = Array(8).join('<span>HANDCRAFTED FOR YOU.</span><span>WELCOME TO THE TAN CLAN</span><span>50,000+ HAPPY CUSTOMERS</span>');
 
-  // 3. Seen On Them + Controls
+  // 3. Seen On Them — Smooth Continuous Moving Carousel
   var celebTrack = $('#celebTrack');
-  celebTrack.innerHTML = CELEBS.map(function(c){
-    return '<div class="celeb-card"><img loading="lazy" referrerpolicy="no-referrer" src="' + imgUrl(c.img, 500) + '" alt="' + c.name + '"><div class="celeb-name">' + c.name + '<span>Muse</span></div></div>';
+  var celebCardsHtml = CELEBS.concat(CELEBS).map(function(c){
+    return '<div class="celeb-card"><img referrerpolicy="no-referrer" src="' + imgUrl(c.img, 500) + '" alt="' + c.name + '"><div class="celeb-name">' + c.name + '<span>Muse</span></div></div>';
   }).join('');
-  $('#seenPrev').onclick = function(){ celebTrack.scrollBy({left: -520, behavior:'smooth'}); };
-  $('#seenNext').onclick = function(){ celebTrack.scrollBy({left: 520, behavior:'smooth'}); };
+  celebTrack.innerHTML = celebCardsHtml;
+  var celebPaused = false, celebManual = 0;
+  celebTrack.addEventListener('mouseenter', function(){ celebPaused = true; });
+  celebTrack.addEventListener('mouseleave', function(){ celebPaused = false; });
+  celebTrack.addEventListener('touchstart', function(){ celebPaused = true; }, {passive:true});
+  celebTrack.addEventListener('touchend', function(){ setTimeout(function(){ celebPaused = false; }, 1600); }, {passive:true});
+  $('#seenPrev').onclick = function(){ celebManual -= 320; };
+  $('#seenNext').onclick = function(){ celebManual += 320; };
+  (function glideCelebs(){
+    var half = celebTrack.scrollWidth / 2;
+    if(half > 0){
+      if(celebManual !== 0){
+        var stepM = celebManual * 0.14;
+        celebTrack.scrollLeft += stepM;
+        celebManual -= stepM;
+        if(Math.abs(celebManual) < 1) celebManual = 0;
+      } else if(!celebPaused){
+        celebTrack.scrollLeft += 0.75;
+      }
+      if(celebTrack.scrollLeft >= half) celebTrack.scrollLeft -= half;
+      else if(celebTrack.scrollLeft <= 0 && celebManual < 0) celebTrack.scrollLeft += half;
+    }
+    requestAnimationFrame(glideCelebs);
+  })();
 
   // 3b. Shop by Style 3D Bento
   var styleDefs = [
